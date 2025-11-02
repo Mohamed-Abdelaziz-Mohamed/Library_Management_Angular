@@ -1,0 +1,32 @@
+<app-nav></app-nav>
+
+
+<div class="container py-5">
+    <div class="card shadow-lg border-0 mx-auto" style="max-width: 700px; border-radius: 15px;">
+      <div class="row g-0">
+        <!-- Book Image -->
+        <div class="col-md-5">
+          <img [src]="book.image" class="img-fluid h-100 w-100 rounded-start" alt="Book Cover">
+        </div>
+  
+        <!-- Book Info -->
+        <div class="col-md-7">
+          <div class="card-body">
+            <h3 class="card-title fw-bold">{{ book.title }}</h3>
+            <p class="text-muted mb-2">by {{ book.author }}</p>
+            <p class="card-text">
+              This is a detailed description of the book <strong>{{ book.title }}</strong>. 
+              You can add more details like summary, category, publication date, etc.
+            </p>
+            <button (click)="goBack()" class="btn btn-outline-primary mt-3 fw-bold">
+              ← Back to Books
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <app-footer></app-footer>
+  

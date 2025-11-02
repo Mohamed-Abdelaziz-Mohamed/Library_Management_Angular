@@ -1,0 +1,57 @@
+<app-nav></app-nav>
+
+<div class="d-flex align-items-center justify-content-center vh-100 contact-wrapper">
+  <div class="card shadow-lg p-4 w-100" style="max-width: 600px; border-radius: 15px;">
+    <h3 class="text-center mb-4 fw-bold">Contact Us</h3>
+
+    <!-- template reference "#f" so we can check f.invalid and reset -->
+    <form #f="ngForm" (ngSubmit)="sendMessage(f)">
+      <!-- Name -->
+      <div class="mb-3 input-group">
+        <span class="input-group-text bg-primary text-white"><i class="bi bi-person-fill"></i></span>
+        <input
+          [(ngModel)]="name"
+          name="name"
+          type="text"
+          class="form-control"
+          placeholder="Your Name"
+          required>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3 input-group">
+        <span class="input-group-text bg-primary text-white"><i class="bi bi-envelope-fill"></i></span>
+        <input
+          [(ngModel)]="email"
+          name="email"
+          type="email"
+          class="form-control"
+          placeholder="Your Email"
+          required>
+      </div>
+
+      <!-- Message -->
+      <div class="mb-3 input-group">
+        <span class="input-group-text bg-primary text-white"><i class="bi bi-chat-dots-fill"></i></span>
+        <textarea
+          [(ngModel)]="message"
+          name="message"
+          rows="4"
+          class="form-control"
+          placeholder="Write your message here..."
+          required></textarea>
+      </div>
+
+
+      <button type="submit" class="btn btn-success w-100 fw-bold" [disabled]="f.invalid">Send</button>
+    </form>
+
+    <div *ngIf="successMessage" class="alert alert-success mt-3" role="alert">
+      {{ successMessage }}
+    </div>
+  </div>
+</div>
+
+
+
+<app-footer></app-footer>
